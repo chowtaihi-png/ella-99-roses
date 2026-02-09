@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor 給 Ella 的情人節祝福</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #ffafcc);
+            color: #6d3b47;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(219, 112, 147, 0.3);
+            border: 8px solid #ff6b9d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4081;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .couple-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .person {
+            text-align: center;
+            padding: 15px 25px;
+            border-radius: 15px;
+            background: linear-gradient(to right, #fff5f9, #ffeef5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-width: 150px;
+        }
+        
+        .person-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff4081;
+        }
+        
+        .person-label {
+            font-size: 1rem;
+            color: #c2185b;
+            margin-top: 5px;
+        }
+        
+        .heart-between {
+            font-size: 3rem;
+            color: #ff4081;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .message-box {
+            background: linear-gradient(to right, #fff5f9, #ffeef5);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid #ff6b9d;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .message-box p {
+            margin-bottom: 15px;
+        }
+        
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff4081;
+            margin-top: 20px;
+        }
+        
+        .flowers {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .flower {
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            animation: sway 3s infinite ease-in-out;
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+        
+        .love-quote {
+            background: linear-gradient(135deg, #ff4081, #ff79a6);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.3);
+            font-size: 1.3rem;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: #c2185b;
+            font-weight: 300;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-element {
+            position: absolute;
+            font-size: 24px;
+            animation: float 8s linear infinite;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .romantic-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .romantic-icon {
+            font-size: 2.2rem;
+            color: #ff6b9d;
+        }
+        
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .message-box {
+                padding: 20px;
+                font-size: 1.1rem;
+            }
+            
+            .person-name {
+                font-size: 1.5rem;
+            }
+            
+            .heart-between {
+                font-size: 2.5rem;
+            }
+            
+            .flower {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 30px 20px;
+            }
+            
+            .love-quote {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- 漂浮元素背景 -->
+            <div class="floating-elements" id="floatingElements"></div>
+            
+            <div class="header">
+                <h1>Happy Valentine's Day</h1>
+            </div>
+            
+            <div class="couple-container">
+                <div class="person">
+                    <div class="person-name">Victor</div>
+                    <div class="person-label">永遠愛你的人</div>
+                </div>
+                
+                <div class="heart-between">❤️</div>
+                
+                <div class="person">
+                    <div class="person-name">Ella</div>
+                    <div class="person-label">我生命中的摯愛</div>
+                </div>
+            </div>
+            
+            <div class="flowers">
+                <div class="flower">🌹</div>
+                <div class="flower">💖</div>
+                <div class="flower">🌸</div>
+                <div class="flower">💐</div>
+                <div class="flower">🌷</div>
+            </div>
+            
+            <div class="message-box">
+                <p>親愛的 Ella，</p>
+                <p>在這個特別的情人節，我想用這個專屬網站告訴你：你是我生命中最美好的相遇。</p>
+                <p>每一天，你的笑容都像陽光一樣溫暖我的心房。你的善良、你的溫柔、你的一切，都讓我深深著迷。</p>
+                <p>還記得我們一起走過的點點滴滴嗎？每一個回憶都是我最珍貴的寶藏。</p>
+                <p>未來，我希望能牽著你的手，一起看遍世界的美景，一起經歷人生的每一個重要時刻。</p>
+                <p>我愛你，不僅僅因為你是誰，更因為與你在一起時，我成為了更好的自己。</p>
+                <div class="signature">永遠愛你的 Victor</div>
+            </div>
+            
+            <div class="romantic-icons">
+                <div class="romantic-icon">💕</div>
+                <div class="romantic-icon">🥰</div>
+                <div class="romantic-icon">😍</div>
+                <div class="romantic-icon">💘</div>
+                <div class="romantic-icon">💝</div>
+            </div>
+            
+            <div class="footer-note">
+                ❤️ 這個網站專為你而製作，Ella，情人節快樂！ ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 創建漂浮元素（多色愛心和玫瑰花）
+        function createFloatingElements() {
+            const elementsContainer = document.getElementById('floatingElements');
+            const totalElements = 25; // 增加漂浮元素數量
+            
+            for (let i = 0; i < totalElements; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                
+                // 隨機選擇愛心或玫瑰花
+                const isRose = Math.random() > 0.6; // 40% 機率是玫瑰花
+                
+                if (isRose) {
+                    element.innerHTML = '🌹'; // 玫瑰花
+                } else {
+                    // 不同類型的愛心
+                    const hearts = ['❤', '💖', '💗', '💓', '💞', '💕', '💘', '💝'];
+                    element.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                }
+                
+                // 隨機大小
+                const size = Math.random() * 25 + 20;
+                element.style.fontSize = `${size}px`;
+                
+                // 隨機位置
+                element.style.left = `${Math.random() * 100}vw`;
+                
+                // 隨機動畫延遲
+                element.style.animationDelay = `${Math.random() * 7}s`;
+                
+                // 隨機動畫時長
+                const duration = Math.random() * 10 + 8;
+                element.style.animationDuration = `${duration}s`;
+                
+                // 隨機顏色（僅適用於愛心）
+                if (!isRose) {
+                    const colors = [
+                        '#ff4081', // 粉紅色
+                        '#ff6b9d', // 亮粉色
+                        '#ff1493', // 深粉色
+                        '#c2185b', // 暗粉色
+                        '#ffafbd', // 淺粉色
+                        '#ff79a6', // 中粉色
+                        '#d81b60', // 玫瑰紅
+                        '#e91e63'  // 亮玫瑰紅
+                    ];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    element.style.color = color;
+                }
+                
+                elementsContainer.appendChild(element);
+            }
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingElements();
+        });
+    </script>
+</body>
+</html>
